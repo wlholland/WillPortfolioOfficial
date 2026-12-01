@@ -54,7 +54,25 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .hero .inner { position: relative; z-index: 1; padding: 0 24px; max-width: 760px; }
 .hero h1 { margin-bottom: 14px; }
-.hero .sub { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+.hero .sub { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+.hero .sub-meta { color: var(--faint); font-size: 13px; margin: 0 0 28px; }
+/* Kolbe chip: hover/focus expands a small card; click jumps to #how-i-work */
+.kolbe-chip { position: relative; display: inline-block; color: var(--text); text-decoration: none; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s, color .2s; }
+.kolbe-chip b { font-weight: 500; color: var(--accent); letter-spacing: .02em; }
+.kolbe-chip:hover, .kolbe-chip:focus-visible { border-color: rgba(255, 172, 46, .6); color: var(--ink); }
+.kolbe-pop { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 5; width: 300px; display: grid; gap: 8px; padding: 16px 18px;
+  text-align: left; background: rgba(10, 10, 10, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 172, 46, .35); border-radius: 10px; box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
+  opacity: 0; visibility: hidden; transform: translateX(-50%) scale(.6); transform-origin: 50% 0;
+  transition: opacity .18s ease, transform .22s cubic-bezier(.2, .9, .3, 1.15), visibility 0s linear .22s; pointer-events: none; }
+.kolbe-chip:hover .kolbe-pop, .kolbe-chip:focus-visible .kolbe-pop { opacity: 1; visibility: visible; transform: translateX(-50%) scale(1); transition-delay: 0s; }
+.kp-title { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.kp-row { display: grid; grid-template-columns: 82px 1fr 14px; align-items: center; gap: 10px; font-size: 12px; color: var(--text); }
+.kp-row i { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) calc(var(--s) * 10%), var(--line) 0); }
+.kp-row.low i { background: linear-gradient(90deg, rgba(255, 255, 255, .55) calc(var(--s) * 10%), var(--line) 0); }
+.kp-row b { font-weight: 500; color: var(--ink); text-align: right; }
+.kp-text { font-size: 12.5px; line-height: 1.55; color: var(--muted); margin-top: 4px; }
+.kp-more { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
 .prompts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .prompts a { font-size: 13px; color: var(--text); text-decoration: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(0, 0, 0, .45); backdrop-filter: blur(6px); transition: border-color .2s, color .2s; }
 .prompts a:hover { border-color: rgba(255, 255, 255, .45); color: var(--ink); }
@@ -142,10 +160,13 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
   .skills div { grid-template-columns: 1fr; gap: 6px; }
   .kolbe { grid-template-columns: repeat(2, 1fr); gap: 26px 28px; }
   .site-nav a:not(.keep) { display: none; }
+  .sub-meta > span[aria-hidden] { display: none; }
+  .kolbe-chip { display: table; margin: 8px auto 0; }
   .shots { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .corner { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .kolbe-pop { transition: none; }
   .js .reveal:not(.in) { opacity: 1; transform: none; }
 }

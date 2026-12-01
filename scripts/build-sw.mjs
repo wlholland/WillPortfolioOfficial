@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXT = /\.(html|css|js|webp|svg|webmanifest|woff2)$/;
-const SKIP = new Set([".git", "node_modules", "scripts"]);
+const SKIP = new Set([".git", ".claude", ".wrangler", "node_modules", "scripts"]);
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {

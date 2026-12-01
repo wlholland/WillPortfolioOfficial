@@ -1,8 +1,7 @@
 # willholland.dev
 
-Will Holland's portfolio. Static HTML/CSS/JS, no build step, deployed on
-**Railway**: every push to `main` redeploys (`npm start` → `npx serve .`,
-headers in `serve.json`).
+Will Holland's portfolio. Static HTML/CSS/JS, no build step. Every push to
+`main` redeploys (`npm start` → `npx serve .`, headers in `serve.json`).
 
 | Path | What |
 |---|---|
@@ -19,7 +18,7 @@ headers in `serve.json`).
 1. Edit the HTML/CSS. New images: WebP, ~1400px wide max.
 2. `node scripts/build-sw.mjs` (so offline visitors get the new files).
 3. Preview: `python3 -m http.server 8000` and open http://localhost:8000.
-4. Commit and push to `main` (Railway redeploys in a minute or two).
+4. Commit and push to `main` (the site redeploys in a minute or two).
 
 ## Before presenting offline
 
