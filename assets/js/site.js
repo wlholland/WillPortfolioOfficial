@@ -20,21 +20,17 @@ addEventListener("beforeprint", () => pending.forEach((el) => el.classList.add("
 
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-// "Text me": ask for their name, then open Messages with "Hey Will, this is <name>".
-// Without JS the link still opens Messages with a blank to fill in.
+// "Text me": the phone's own pop-up asks for their name, then Messages opens with
+// "Hey Will, this is <name>". Cancel does nothing. Without JS the link still opens
+// Messages with a blank to fill in.
 const textLink = document.querySelector("[data-text-me]");
-const textForm = document.querySelector(".text-me");
-if (textLink && textForm) {
+if (textLink) {
   const number = textLink.getAttribute("href").match(/^sms:([^?]+)/)[1];
   textLink.addEventListener("click", (e) => {
     e.preventDefault();
-    textForm.hidden = false;
-    textForm.elements.name.focus();
-  });
-  textForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = textForm.elements.name.value.trim();
-    location.href = `sms:${number}?&body=${encodeURIComponent(`Hey Will, this is ${name}`.trim())}`;
+    const name = prompt("What’s your name?");
+    if (name === null) return;
+    location.href = `sms:${number}?&body=${encodeURIComponent(`Hey Will, this is ${name.trim()}`.trim())}`;
   });
 }
 
@@ -189,21 +185,54 @@ function makeShader(gl) {
   return u;
 }
 
+// Keep a canvas's backing store matched to its on-screen size in device pixels.
+// Sizing once at load isn't enough: layout can still shift afterwards (the
+// scrollbar appearing, fonts, a refresh mid-layout) without a window resize,
+// and a stretched buffer turns these hairline strokes blurry and jagged.
+// Re-measure whenever the element's box or the screen's pixel density changes.
+const MAX_DPR = 2;
+function watchSize(canvas, apply) {
+  let cssW = 0, cssH = 0, devW = 0, devH = 0;
+  const run = () => {
+    const dpr = Math.min(devicePixelRatio || 1, MAX_DPR);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    // Exact device pixels when the browser reports them and we're under the cap.
+    const exact = devW && (devicePixelRatio || 1) <= MAX_DPR;
+    const pw = exact ? devW : Math.round(w * dpr), ph = exact ? devH : Math.round(h * dpr);
+    if (pw === canvas.width && ph === canvas.height && w === cssW && h === cssH) return;
+    cssW = w; cssH = h;
+    canvas.width = pw; canvas.height = ph;
+    apply(w, h, pw / w);
+  };
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(([entry]) => {
+      const box = entry.devicePixelContentBoxSize && entry.devicePixelContentBoxSize[0];
+      devW = box ? box.inlineSize : 0; devH = box ? box.blockSize : 0;
+      run();
+    });
+    try { ro.observe(canvas, { box: "device-pixel-content-box" }); } catch { ro.observe(canvas); }
+  }
+  addEventListener("resize", run);
+  // Pixel density can change on its own (window dragged to another monitor).
+  const onDpr = () => { run(); matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", onDpr, { once: true }); };
+  onDpr();
+  return run;
+}
+
 function runShaderHero(canvas, gl, u, isVisible) {
   const lines = document.createElement("canvas");
   const lctx = lines.getContext("2d");
-  let w = 0, h = 0;
-  function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  let w = 0, h = 0, texAt = -1;
+  const size = watchSize(canvas, (cw, ch, s) => {
+    w = cw; h = ch;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    const s = Math.min(dpr, 1.25); // the lines texture doesn't need full resolution
-    lines.width = Math.round(w * s); lines.height = Math.round(h * s);
+    // Draw the lines at the same resolution as the canvas so nothing is upscaled.
+    lines.width = canvas.width; lines.height = canvas.height;
     lctx.setTransform(s, 0, 0, s, 0, 0);
     gl.uniform2f(u.uRes, canvas.width, canvas.height);
     texAt = -1;
-  }
+  });
 
   // Pointer state. Targets jump; the shader sees smoothed values.
   const ptr = { tx: 0.5, ty: 0.5, x: 0.5, y: 0.5, tiltX: 0, tiltY: 0, inside: 0, hover: 0 };
@@ -227,10 +256,17 @@ function runShaderHero(canvas, gl, u, isVisible) {
   host.addEventListener("pointerup", lift);
   host.addEventListener("pointercancel", lift);
 
+  // If the GPU resets, rebuild the shader when the context comes back instead of freezing.
   let lost = false;
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; });
+  canvas.addEventListener("webglcontextrestored", () => {
+    const fresh = makeShader(gl);
+    if (!fresh) return;
+    u = fresh; lost = false;
+    canvas.width = 0; size();
+  });
 
-  let last = performance.now(), texAt = -1;
+  let last = performance.now();
   function frame(now) {
     requestAnimationFrame(frame);
     if (lost || !isVisible() || document.hidden) { last = now; return; }
@@ -256,23 +292,18 @@ function runShaderHero(canvas, gl, u, isVisible) {
     gl.uniform3fv(u.uTaps, taps);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  size();
-  addEventListener("resize", size);
   requestAnimationFrame(frame);
 }
 
 function runPlainHero(canvas, isVisible) {
   const ctx = canvas.getContext("2d");
   let w = 0, h = 0, last = 0;
-  function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  size();
-  addEventListener("resize", () => { size(); drawWaves(ctx, w, h, reduceMotion ? 4000 : performance.now()); });
-  if (reduceMotion) { drawWaves(ctx, w, h, 4000); return; }
+  watchSize(canvas, (cw, ch, s) => {
+    w = cw; h = ch;
+    ctx.setTransform(s, 0, 0, s, 0, 0);
+    drawWaves(ctx, w, h, reduceMotion ? 4000 : performance.now());
+  });
+  if (reduceMotion) return;
   (function loop(t) {
     if (isVisible() && !document.hidden && t - last > 33) { last = t; drawWaves(ctx, w, h, t); }
     requestAnimationFrame(loop);

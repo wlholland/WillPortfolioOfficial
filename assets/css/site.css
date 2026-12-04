@@ -81,13 +81,6 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
 .action:hover { border-color: rgba(255, 255, 255, .6); }
 .action.primary { background: var(--accent); border-color: var(--accent); color: #000; }
 .action.primary:hover { background: #ffbe5c; border-color: #ffbe5c; }
-.text-me { display: flex; gap: 8px; width: min(100%, 360px); margin: 12px auto 0; }
-.text-me[hidden] { display: none; }
-.text-me input { flex: 1; min-width: 0; min-height: 46px; padding: 0 18px; font: inherit; font-size: 16px; color: var(--ink);
-  background: rgba(0, 0, 0, .6); border: 1px solid rgba(255, 172, 46, .6); border-radius: 999px; outline: none; }
-.text-me input::placeholder { color: var(--faint); }
-.text-me input:focus { border-color: var(--accent); }
-.text-me .action { padding: 0 20px; }
 .corner { position: absolute; width: 18px; height: 18px; border: 1px solid var(--accent); z-index: 1; }
 .corner.tl { top: 92px; left: 24px; border-right: 0; border-bottom: 0; }
 .corner.tr { top: 92px; right: 24px; border-left: 0; border-bottom: 0; }
