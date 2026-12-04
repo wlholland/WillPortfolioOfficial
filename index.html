@@ -15,8 +15,15 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=202612040620">
-  <script src="/assets/js/site.js?v=202612040620" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=202612040626">
+  <script>
+    // A refresh always starts at the top: drop any #section from the address and skip scroll restore.
+    if ((performance.getEntriesByType("navigation")[0] || {}).type === "reload") {
+      history.scrollRestoration = "manual";
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    }
+  </script>
+  <script src="/assets/js/site.js?v=202612040626" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -40,23 +47,28 @@
     <h1>Will Holland</h1>
     <p class="sub">Where there is a Will, there is probably a highly efficient system nearby.</p>
     <p class="sub-meta">BYU Information Systems ’26 <span aria-hidden="true">·</span>
-      <a class="kolbe-chip" href="#how-i-work" aria-describedby="kolbe-pop">Kolbe index <b>8-7-3-3</b>
-        <span class="kolbe-pop" id="kolbe-pop" role="tooltip">
+      <span class="kolbe-tip">
+        <button class="kolbe-chip" type="button" aria-expanded="false" aria-controls="kolbe-pop">Kolbe index <b>8-7-3-3</b></button>
+        <a class="kolbe-pop" id="kolbe-pop" href="#how-i-work">
           <span class="kp-title">Kolbe A Index</span>
           <span class="kp-row"><span>Fact Finder</span><i style="--s:8"></i><b>8</b></span>
           <span class="kp-row"><span>Follow Thru</span><i style="--s:7"></i><b>7</b></span>
           <span class="kp-row low"><span>Quick Start</span><i style="--s:3"></i><b>3</b></span>
           <span class="kp-row low"><span>Implementor</span><i style="--s:3"></i><b>3</b></span>
           <span class="kp-text">It measures instinct: how I naturally take action, not IQ or personality. In practice I research first, turn the answer into a system, and pressure-test the bold idea before anyone bets on it.</span>
-          <span class="kp-more">Click for the full breakdown ↓</span>
-        </span>
-      </a>
+          <span class="kp-more">See the full breakdown ↓</span>
+        </a>
+      </span>
     </p>
     <nav class="actions" aria-label="Get in touch">
       <a class="action primary" href="/will-holland.vcf">Save contact</a>
-      <a class="action" href="sms:+13852263335?&amp;body=Hey%20Will%2C%20this%20is%20____">Text me</a>
+      <a class="action" data-text-me href="sms:+13852263335?&amp;body=Hey%20Will%2C%20this%20is%20____">Text me</a>
       <a class="action" href="/will-holland-resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
+    <form class="text-me" hidden>
+      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" autocapitalize="words" enterkeyhint="send">
+      <button class="action primary" type="submit">Send</button>
+    </form>
   </div>
 </section>
 

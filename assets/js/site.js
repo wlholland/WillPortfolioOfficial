@@ -20,6 +20,55 @@ addEventListener("beforeprint", () => pending.forEach((el) => el.classList.add("
 
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+// Refresh always lands at the top (the inline script in <head> clears any #hash;
+// this beats phones that still try to restore the old scroll position).
+if ((performance.getEntriesByType("navigation")[0] || {}).type === "reload") {
+  scrollTo(0, 0);
+  addEventListener("load", () => scrollTo(0, 0));
+}
+
+// In-page links scroll to their section without putting #section in the address,
+// so a later refresh doesn't jump back down the page.
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const target = document.getElementById(link.getAttribute("href").slice(1));
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+});
+
+// "Text me": ask for their name, then open Messages with "Hey Will, this is <name>".
+// Without JS the link still opens Messages with a blank to fill in.
+const textLink = document.querySelector("[data-text-me]");
+const textForm = document.querySelector(".text-me");
+if (textLink && textForm) {
+  const number = textLink.getAttribute("href").match(/^sms:([^?]+)/)[1];
+  textLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    textForm.hidden = false;
+    textForm.elements.name.focus();
+  });
+  textForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = textForm.elements.name.value.trim();
+    location.href = `sms:${number}?&body=${encodeURIComponent(`Hey Will, this is ${name}`.trim())}`;
+  });
+}
+
+// Kolbe chip: tapping it opens the card (phones have no hover); tapping the card
+// follows its link down to How I Work. Tapping elsewhere or Escape closes it.
+const kolbe = document.querySelector(".kolbe-tip");
+if (kolbe) {
+  const chip = kolbe.querySelector(".kolbe-chip");
+  const setOpen = (open) => { kolbe.classList.toggle("open", open); chip.setAttribute("aria-expanded", open); };
+  chip.addEventListener("click", () => setOpen(!kolbe.classList.contains("open")));
+  kolbe.querySelector(".kolbe-pop").addEventListener("click", () => setOpen(false));
+  document.addEventListener("click", (e) => { if (!kolbe.contains(e.target)) setOpen(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+}
+
 // ---------------------------------------------------------------------------
 // Hero: a field of thin lines folding like a slow wave.
 // With WebGL, the lines are drawn offscreen and a shader bends them:

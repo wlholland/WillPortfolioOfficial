@@ -56,16 +56,21 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
 .hero h1 { margin-bottom: 14px; }
 .hero .sub { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
 .hero .sub-meta { color: var(--faint); font-size: 13px; margin: 0 0 28px; }
-/* Kolbe chip: hover/focus expands a small card; click jumps to #how-i-work */
-.kolbe-chip { position: relative; display: inline-block; color: var(--text); text-decoration: none; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s, color .2s; }
+/* Kolbe chip: tap/click (or hover) opens a small card; tapping the card jumps to #how-i-work */
+.kolbe-tip { position: relative; display: inline-block; }
+.kolbe-chip { display: inline-block; font: inherit; background: none; cursor: pointer; color: var(--text); text-decoration: none; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .2s, color .2s; }
 .kolbe-chip b { font-weight: 500; color: var(--accent); letter-spacing: .02em; }
 .kolbe-chip:hover, .kolbe-chip:focus-visible { border-color: rgba(255, 172, 46, .6); color: var(--ink); }
 .kolbe-pop { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 5; width: 300px; display: grid; gap: 8px; padding: 16px 18px;
-  text-align: left; background: rgba(10, 10, 10, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  text-align: left; background: #0a0a0a;
   border: 1px solid rgba(255, 172, 46, .35); border-radius: 10px; box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
   opacity: 0; visibility: hidden; transform: translateX(-50%) scale(.6); transform-origin: 50% 0;
   transition: opacity .18s ease, transform .22s cubic-bezier(.2, .9, .3, 1.15), visibility 0s linear .22s; pointer-events: none; }
-.kolbe-chip:hover .kolbe-pop, .kolbe-chip:focus-visible .kolbe-pop { opacity: 1; visibility: visible; transform: translateX(-50%) scale(1); transition-delay: 0s; }
+.kolbe-tip.open .kolbe-pop, .kolbe-chip:focus-visible + .kolbe-pop, .kolbe-pop:focus-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) scale(1); transition-delay: 0s; }
+@media (hover: hover) { .kolbe-tip:hover .kolbe-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) scale(1); transition-delay: 0s; } }
+.kolbe-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; } /* bridge the gap so hover survives the move down */
+.kolbe-pop { color: inherit; text-decoration: none; cursor: pointer; }
+.kolbe-pop:hover .kp-more { color: var(--accent); }
 .kp-title { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
 .kp-row { display: grid; grid-template-columns: 82px 1fr 14px; align-items: center; gap: 10px; font-size: 12px; color: var(--text); }
 .kp-row i { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) calc(var(--s) * 10%), var(--line) 0); }
@@ -81,6 +86,13 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
 .action:hover { border-color: rgba(255, 255, 255, .6); }
 .action.primary { background: var(--accent); border-color: var(--accent); color: #000; }
 .action.primary:hover { background: #ffbe5c; border-color: #ffbe5c; }
+.text-me { display: flex; gap: 8px; width: min(100%, 360px); margin: 12px auto 0; }
+.text-me[hidden] { display: none; }
+.text-me input { flex: 1; min-width: 0; min-height: 46px; padding: 0 18px; font: inherit; font-size: 16px; color: var(--ink);
+  background: rgba(0, 0, 0, .6); border: 1px solid rgba(255, 172, 46, .6); border-radius: 999px; outline: none; }
+.text-me input::placeholder { color: var(--faint); }
+.text-me input:focus { border-color: var(--accent); }
+.text-me .action { padding: 0 20px; }
 .corner { position: absolute; width: 18px; height: 18px; border: 1px solid var(--accent); z-index: 1; }
 .corner.tl { top: 92px; left: 24px; border-right: 0; border-bottom: 0; }
 .corner.tr { top: 92px; right: 24px; border-left: 0; border-bottom: 0; }
@@ -166,7 +178,7 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
   .kolbe { grid-template-columns: repeat(2, 1fr); gap: 26px 28px; }
   .site-nav a:not(.keep) { display: none; }
   .sub-meta > span[aria-hidden] { display: none; }
-  .kolbe-chip { display: table; margin: 8px auto 0; }
+  .kolbe-tip { display: table; margin: 8px auto 0; }
   .actions { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 340px); margin-inline: auto; }
   .action.primary { grid-column: 1 / -1; }
   .shots { grid-template-columns: repeat(3, 1fr); gap: 6px; }
