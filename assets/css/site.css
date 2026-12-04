@@ -73,9 +73,14 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
 .kp-row b { font-weight: 500; color: var(--ink); text-align: right; }
 .kp-text { font-size: 12.5px; line-height: 1.55; color: var(--muted); margin-top: 4px; }
 .kp-more { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
-.prompts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.prompts a { font-size: 13px; color: var(--text); text-decoration: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(0, 0, 0, .45); backdrop-filter: blur(6px); transition: border-color .2s, color .2s; }
-.prompts a:hover { border-color: rgba(255, 255, 255, .45); color: var(--ink); }
+/* Networking actions: save contact (vCard), text me (prefilled SMS), resume (PDF) */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0; }
+.action { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; font-size: 14px; font-weight: 500;
+  color: var(--ink); text-decoration: none; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px;
+  background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: border-color .2s, background .2s, color .2s; }
+.action:hover { border-color: rgba(255, 255, 255, .6); }
+.action.primary { background: var(--accent); border-color: var(--accent); color: #000; }
+.action.primary:hover { background: #ffbe5c; border-color: #ffbe5c; }
 .corner { position: absolute; width: 18px; height: 18px; border: 1px solid var(--accent); z-index: 1; }
 .corner.tl { top: 92px; left: 24px; border-right: 0; border-bottom: 0; }
 .corner.tr { top: 92px; right: 24px; border-left: 0; border-bottom: 0; }
@@ -162,6 +167,8 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
   .site-nav a:not(.keep) { display: none; }
   .sub-meta > span[aria-hidden] { display: none; }
   .kolbe-chip { display: table; margin: 8px auto 0; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 340px); margin-inline: auto; }
+  .action.primary { grid-column: 1 / -1; }
   .shots { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .corner { display: none; }
 }
