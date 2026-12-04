@@ -20,20 +20,6 @@ addEventListener("beforeprint", () => pending.forEach((el) => el.classList.add("
 
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-// "Text me": the phone's own pop-up asks for their name, then Messages opens with
-// "Hey Will, this is <name>". Cancel does nothing. Without JS the link still opens
-// Messages with a blank to fill in.
-const textLink = document.querySelector("[data-text-me]");
-if (textLink) {
-  const number = textLink.getAttribute("href").match(/^sms:([^?]+)/)[1];
-  textLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    const name = prompt("What’s your name?");
-    if (name === null) return;
-    location.href = `sms:${number}?&body=${encodeURIComponent(`Hey Will, this is ${name.trim()}`.trim())}`;
-  });
-}
-
 // ---------------------------------------------------------------------------
 // Hero: a field of thin lines folding like a slow wave.
 // With WebGL, the lines are drawn offscreen and a shader bends them:
