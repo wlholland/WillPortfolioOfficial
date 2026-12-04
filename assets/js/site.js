@@ -20,6 +20,24 @@ addEventListener("beforeprint", () => pending.forEach((el) => el.classList.add("
 
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+// "Text me": ask for their name, then open Messages with "Hey Will, this is <name>".
+// Without JS the link still opens Messages with a blank to fill in.
+const textLink = document.querySelector("[data-text-me]");
+const textForm = document.querySelector(".text-me");
+if (textLink && textForm) {
+  const number = textLink.getAttribute("href").match(/^sms:([^?]+)/)[1];
+  textLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    textForm.hidden = false;
+    textForm.elements.name.focus();
+  });
+  textForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = textForm.elements.name.value.trim();
+    location.href = `sms:${number}?&body=${encodeURIComponent(`Hey Will, this is ${name}`.trim())}`;
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Hero: a field of thin lines folding like a slow wave.
 // With WebGL, the lines are drawn offscreen and a shader bends them:

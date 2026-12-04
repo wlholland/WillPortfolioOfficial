@@ -15,8 +15,8 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=202612040600">
-  <script src="/assets/js/site.js?v=202612040600" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=202612040612">
+  <script src="/assets/js/site.js?v=202612040612" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -54,9 +54,13 @@
     </p>
     <nav class="actions" aria-label="Get in touch">
       <a class="action primary" href="/will-holland.vcf">Save contact</a>
-      <a class="action" href="sms:+13852263335?&amp;body=Hi%20Will!%20This%20is%20____.%20We%20met%20at%20____.">Text me</a>
+      <a class="action" data-text-me href="sms:+13852263335?&amp;body=Hey%20Will%2C%20this%20is%20____">Text me</a>
       <a class="action" href="/will-holland-resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
+    <form class="text-me" hidden>
+      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" autocapitalize="words" enterkeyhint="send">
+      <button class="action primary" type="submit">Send</button>
+    </form>
   </div>
 </section>
 

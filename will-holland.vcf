@@ -3,6 +3,7 @@ VERSION:3.0
 N:Holland;Will;;;
 FN:Will Holland
 TEL;TYPE=CELL,VOICE:+1 385-226-3335
+EMAIL;TYPE=INTERNET,HOME:will@hollandfam.com
 URL;TYPE=WORK:https://willholland.dev
 item1.URL:https://www.linkedin.com/in/willhollanddev/
 item1.X-ABLabel:LinkedIn
