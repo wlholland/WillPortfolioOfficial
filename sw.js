@@ -1,8 +1,9 @@
 // Offline support: precache the whole site so it runs with no Wi-Fi (career-fair table).
 // Regenerate the list + bump VERSION when files change: node scripts/build-sw.mjs
-const VERSION = "wh-202612040626";
+const VERSION = "wh-202612152357";
 const PRECACHE = [
   "/",
+  "/ai-instructions.html",
   "/assets/css/present.css",
   "/assets/css/site.css",
   "/assets/fonts/inter-latin.woff2",

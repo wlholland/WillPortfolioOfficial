@@ -39,24 +39,6 @@ document.addEventListener("click", (e) => {
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 });
 
-// "Text me": ask for their name, then open Messages with "Hey Will, this is <name>".
-// Without JS the link still opens Messages with a blank to fill in.
-const textLink = document.querySelector("[data-text-me]");
-const textForm = document.querySelector(".text-me");
-if (textLink && textForm) {
-  const number = textLink.getAttribute("href").match(/^sms:([^?]+)/)[1];
-  textLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    textForm.hidden = false;
-    textForm.elements.name.focus();
-  });
-  textForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = textForm.elements.name.value.trim();
-    location.href = `sms:${number}?&body=${encodeURIComponent(`Hey Will, this is ${name}`.trim())}`;
-  });
-}
-
 // Kolbe chip: tapping it opens the card (phones have no hover); tapping the card
 // follows its link down to How I Work. Tapping elsewhere or Escape closes it.
 const kolbe = document.querySelector(".kolbe-tip");

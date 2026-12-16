@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=202612040626">
+  <link rel="stylesheet" href="/assets/css/site.css?v=202612152357">
   <script>
     // A refresh always starts at the top: drop any #section from the address and skip scroll restore.
     if ((performance.getEntriesByType("navigation")[0] || {}).type === "reload") {
@@ -23,7 +23,7 @@
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     }
   </script>
-  <script src="/assets/js/site.js?v=202612040626" defer></script>
+  <script src="/assets/js/site.js?v=202612152357" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -32,6 +32,7 @@
     <nav class="site-nav" aria-label="Sections">
       <a href="#work">Work</a>
       <a href="/homelab.html">Homelab</a>
+      <a href="/ai-instructions.html">AI instructions</a>
       <a href="#experience">Experience</a>
       <a class="keep" href="#how-i-work">How I work</a>
       <a class="keep" href="#contact">Contact</a>
@@ -60,15 +61,6 @@
         </a>
       </span>
     </p>
-    <nav class="actions" aria-label="Get in touch">
-      <a class="action primary" href="/will-holland.vcf">Save contact</a>
-      <a class="action" data-text-me href="sms:+13852263335?&amp;body=Hey%20Will%2C%20this%20is%20____">Text me</a>
-      <a class="action" href="/will-holland-resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
-    <form class="text-me" hidden>
-      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" autocapitalize="words" enterkeyhint="send">
-      <button class="action primary" type="submit">Send</button>
-    </form>
   </div>
 </section>
 
@@ -215,6 +207,7 @@
       <p class="body"><strong>I build structure.</strong> I turn complex work into clear systems, processes, and documentation so that solutions are repeatable and teams know exactly what happens next.</p>
       <p class="body"><strong>I reduce risk.</strong> I am the person who pressure-tests bold ideas before they are acted on, which keeps projects focused and prevents costly changes of direction.</p>
       <p class="body">In practice, this means I am strongest where careful analysis and reliable execution matter: technology strategy, systems design, and turning ambiguous problems into organized plans.</p>
+      <div class="links"><a href="/ai-instructions.html">My AI instructions →</a></div>
     </div>
   </section>
 
