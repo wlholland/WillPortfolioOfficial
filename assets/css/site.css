@@ -163,8 +163,8 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
   .copy-col { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
 }
 }
-.wrapped-shot { margin: 0 0 24px; max-width: 420px; }
-.wrapped-shot img { width: 100%; border-radius: 6px; }
+.copy-shot { margin: 0 0 24px; max-width: 420px; align-self: end; }
+.copy-shot img { width: 100%; border-radius: 6px; border: 1px solid var(--line); }
 .copy-col > .label { margin-bottom: 14px; }
 .copy-col h2 { margin: 0 0 14px; font-size: clamp(30px, 3.6vw, 40px); line-height: 1.1; }
 .copy-col details { margin: 0 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; }
@@ -176,6 +176,8 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
 .copybox:hover, .copybox:focus-visible { border-color: rgba(255, 172, 46, .6); outline: none; }
 .copybox.copied { border-color: var(--accent); }
 .copybar { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.copybar span { white-space: nowrap; }
+.copybar span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .copy-state { color: var(--accent); }
 .copybox pre { margin: 0; padding: 16px; height: 520px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); overscroll-behavior: contain; }
 
@@ -198,8 +200,7 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
   .lab { grid-template-columns: 1fr; gap: 24px; padding: 64px 0; }
   .copy-grid { grid-template-columns: 1fr; gap: 64px; }
   .copybox pre { height: 380px; }
-  .wrapped-slot { display: none; }
-  .wrapped-shot { max-width: none; }
+  .copy-shot { max-width: none; }
   .skills div { grid-template-columns: 1fr; gap: 6px; }
   .kolbe { grid-template-columns: repeat(2, 1fr); gap: 26px 28px; }
   /* phones: every tab stays visible, on its own row under the name */
