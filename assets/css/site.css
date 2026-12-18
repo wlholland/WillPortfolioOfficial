@@ -150,6 +150,10 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
 .instructions li { margin: 0 0 10px; }
 .instructions li::marker { color: var(--accent); }
 .instructions .standard { display: grid; gap: 10px; margin: 36px 0 0; padding: 18px 0 0 20px; border-left: 1px solid var(--accent); color: var(--ink); font-size: 17px; line-height: 1.55; }
+.instructions .list { padding-left: 0; }
+.instructions .list li { margin: 0; }
+.reading .role { text-decoration: none; transition: color .2s; }
+.reading .role:hover { color: var(--accent); }
 /* side-by-side click-to-copy boxes (stack on phones) */
 .copy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
 .copy-col { display: flex; flex-direction: column; min-width: 0; }
