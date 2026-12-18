@@ -51,6 +51,34 @@ if (kolbe) {
   addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 }
 
+// Click-to-copy boxes (AI instructions page). Selecting text inside one copies
+// nothing extra, so people can still grab a single line by hand.
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  const t = document.createElement("textarea");
+  t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0";
+  document.body.append(t); t.select();
+  const ok = document.execCommand("copy"); t.remove();
+  return ok ? Promise.resolve() : Promise.reject();
+}
+document.querySelectorAll(".copybox").forEach((box) => {
+  const state = box.querySelector(".copy-state");
+  if (matchMedia("(hover: none)").matches) state.textContent = "Tap to copy";
+  const idle = state.textContent;
+  let timer;
+  const run = () => {
+    if (String(getSelection()).length) return;
+    copyText(box.querySelector("pre").textContent).then(
+      () => { box.classList.add("copied"); state.textContent = "Copied ✓"; },
+      () => { state.textContent = "Press Ctrl+C to copy"; }
+    );
+    clearTimeout(timer);
+    timer = setTimeout(() => { box.classList.remove("copied"); state.textContent = idle; }, 2200);
+  };
+  box.addEventListener("click", run);
+  box.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); } });
+});
+
 // ---------------------------------------------------------------------------
 // Hero: a field of thin lines folding like a slow wave.
 // With WebGL, the lines are drawn offscreen and a shader bends them:
