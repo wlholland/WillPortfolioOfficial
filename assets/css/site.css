@@ -157,6 +157,14 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
 /* side-by-side click-to-copy boxes (stack on phones) */
 .copy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
 .copy-col { display: flex; flex-direction: column; min-width: 0; }
+/* both columns share row lines, so labels, headings and boxes line up even though only one has a picture */
+@supports (grid-template-rows: subgrid) { @media (min-width: 821px) {
+  .copy-grid { grid-template-rows: repeat(6, auto); }
+  .copy-col { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+}
+}
+.wrapped-shot { margin: 0 0 24px; max-width: 420px; }
+.wrapped-shot img { width: 100%; border-radius: 6px; }
 .copy-col > .label { margin-bottom: 14px; }
 .copy-col h2 { margin: 0 0 14px; font-size: clamp(30px, 3.6vw, 40px); line-height: 1.1; }
 .copy-col details { margin: 0 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; }
@@ -190,6 +198,8 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
   .lab { grid-template-columns: 1fr; gap: 24px; padding: 64px 0; }
   .copy-grid { grid-template-columns: 1fr; gap: 64px; }
   .copybox pre { height: 380px; }
+  .wrapped-slot { display: none; }
+  .wrapped-shot { max-width: none; }
   .skills div { grid-template-columns: 1fr; gap: 6px; }
   .kolbe { grid-template-columns: repeat(2, 1fr); gap: 26px 28px; }
   /* phones: every tab stays visible, on its own row under the name */
