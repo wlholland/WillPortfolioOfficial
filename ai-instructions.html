@@ -12,7 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=202612180706">
+  <link rel="stylesheet" href="/assets/css/site.css?v=202612180722">
   <script>
     // A refresh always starts at the top: drop any #section from the address and skip scroll restore.
     if ((performance.getEntriesByType("navigation")[0] || {}).type === "reload") {
@@ -20,7 +20,7 @@
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     }
   </script>
-  <script src="/assets/js/site.js?v=202612180706" defer></script>
+  <script src="/assets/js/site.js?v=202612180722" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -28,11 +28,10 @@
     <a class="home" href="/">will holland</a>
     <nav class="site-nav" aria-label="Sections">
       <a href="/#work">Work</a>
-      <a href="/homelab.html">Homelab</a>
-      <a href="/ai-instructions.html" aria-current="page">AI instructions</a>
+      <a href="/ai-instructions.html" aria-current="page">AI<span class="nav-long"> instructions</span></a>
       <a href="/#experience">Experience</a>
-      <a class="keep" href="/#how-i-work">How I work</a>
-      <a class="keep" href="/#contact">Contact</a>
+      <a href="/#how-i-work">How I work</a>
+      <a href="/#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -149,6 +148,27 @@ Keep the writing direct, with no hype or flattery. Build it as a visual page wit
         <li><a class="role" href="https://www.churchofjesuschrist.org/study/broadcasts/worldwide-devotional-for-young-adults/2024/11/13bednar?lang=eng" target="_blank" rel="noopener">Things as They Really Are 2.0 <span class="org">· Elder David A. Bednar</span></a><span class="when">Nov 2024</span>
           <p class="desc">Worldwide devotional for young adults on moral agency, AI companions, and not skipping the righteous work.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="row reveal" id="goals">
+    <div class="meta"><p class="label accent">2027 goals</p></div>
+    <div class="content">
+      <h2>What I’m changing in 2027.</h2>
+
+      <h3>1. Think before I ask.</h3>
+      <p class="body">Before I write a prompt, I answer it myself if I can. No free-loading on AI, even though it’s really easy.</p>
+
+      <h3>2. Decide and try first.</h3>
+      <p class="body">I make the call and take the first attempt. Then I iterate, and only then let AI do the heavy lifting. The exception is anything where the effort is the point, like reading a book.</p>
+
+      <h3>How I stay on track</h3>
+      <p class="body">Every week, my GrokBot reviews my last seven days of chats, skipping simple lookups and its own earlier reviews, and reports two numbers:</p>
+      <ul>
+        <li>Own-answer rate, for goal 1. Of my learning, troubleshooting, school, technical, strategy, and business chats, the share that opened with my own answer, guess, hypothesis, draft, or attempt. Target: 70% now, 85% by June 2027, with a couple of short quotes from my prompts as evidence.</li>
+        <li>Effort-was-the-point flags, for goal 2. Any time AI summarized reading I should have done, drafted writing that should be mine (class reflections, assignments, talks, hymns, personal or spiritual writing, personal messages), made a graded or personal decision for me, or wrote code or IT fixes I used without understanding them, especially for Post-Mission Planner. Target: zero, with each flag marked as evidence or inferred.</li>
+      </ul>
+      <p class="body">The report leaves out health, finances, and client-confidential details, and it treats the counts as rough trends, not a verdict. It ends with three questions I answer myself: where I kept my goals, where I cut a corner, and one thing I’ll do differently next week.</p>
     </div>
   </section>
 

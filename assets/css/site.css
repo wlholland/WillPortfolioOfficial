@@ -192,7 +192,12 @@ h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.015em; line-height: 
   .copybox pre { height: 380px; }
   .skills div { grid-template-columns: 1fr; gap: 6px; }
   .kolbe { grid-template-columns: repeat(2, 1fr); gap: 26px 28px; }
-  .site-nav a:not(.keep) { display: none; }
+  /* phones: every tab stays visible, on its own row under the name */
+  .site-header { background: linear-gradient(rgba(0, 0, 0, .92) 70%, rgba(0, 0, 0, 0)); }
+  .site-header .wrap { flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; height: auto; padding-top: 14px; padding-bottom: 18px; }
+  .site-nav { flex-wrap: wrap; gap: 4px; }
+  .site-nav a { font-size: 9.5px; letter-spacing: .04em; padding: 5px 7px; }
+  .nav-long { display: none; }
   .sub-meta > span[aria-hidden] { display: none; }
   .kolbe-tip { display: table; margin: 8px auto 0; }
   .shots { grid-template-columns: repeat(3, 1fr); gap: 6px; }
